@@ -1,0 +1,32 @@
+server:
+  listen_addr: ":8080"
+  read_timeout: 5s
+  idle_timeout: 120s
+  shutdown_timeout: 15s
+
+proxy:
+  request_timeout: 30s
+
+backends:
+  - url: "http://localhost:8081"
+  - url: "http://localhost:8082"
+  - url: "http://localhost:8083"
+
+rate_limit:
+  enabled: true
+  rate: 10
+  burst: 20
+  sweep_interval: 60s
+  stale_threshold: 300s
+
+health_check:
+  enabled: true
+  interval: 5s
+  timeout: 2s
+  path: "/"
+  failure_threshold: 3
+  recovery_threshold: 2
+
+logging:
+  level: "info"
+  format: "json"
