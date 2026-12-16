@@ -85,6 +85,9 @@ func BenchmarkProxyHandler_WithRateLimit(b *testing.B) {
 			req.RemoteAddr = "192.168.1.100:54321"
 			rr := httptest.NewRecorder()
 			handler.ServeHTTP(rr, req)
+			if rr.Code != http.StatusOK {
+				b.Errorf("rate-limited benchmark returned %d", rr.Code)
+			}
 		}
 	})
 }

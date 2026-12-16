@@ -24,3 +24,7 @@ tmp/
 
 # Antigravity agents
 .agents/
+
+# Local failover traces and listener measurements
+/failover-*/
+/listener-results.jsonl

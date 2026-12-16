@@ -75,6 +75,9 @@ func TestIntegration_ProxyE2E(t *testing.T) {
 	}
 
 	// 2. Metrics check
+	// The proxy records the final outcome as its handler returns.
+	// Wait for server handlers to finish before reading the counters.
+	ts.Close()
 	snap := met.Snapshot()
 	if snap["total_requests"] != 2 {
 		t.Errorf("expected 2 total request in metrics, got %d", snap["total_requests"])
@@ -132,8 +135,11 @@ func TestIntegration_RateLimiter(t *testing.T) {
 	if retry := resp3.Header.Get("Retry-After"); retry != "1" {
 		t.Errorf("expected Retry-After 1, got %s", retry)
 	}
-	
+
 	// Verify metrics for 429 fix
+	// The proxy records the final outcome as its handler returns.
+	// Wait for server handlers to finish before reading the counters.
+	ts.Close()
 	snap := met.Snapshot()
 	if snap["successes"] != 2 {
 		t.Errorf("expected 2 successes, got %d", snap["successes"])
